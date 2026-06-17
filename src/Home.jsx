@@ -1,6 +1,13 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import Data from "./context/ThemeContext.jsx";
 
 const Home = () => {
+  const { theme } = useContext(Data);
+
+  const backgroundColor = theme === "dark" ? "#1a1a1a" : "#fff";
+  const textColor = theme === "dark" ? "#fff" : "#000";
+
   const containerStyle = {
     fontFamily: "'Segoe UI', Roboto, sans-serif",
     display: 'flex',
@@ -10,20 +17,11 @@ const Home = () => {
     textAlign: 'center',
     minHeight: '100vh',
     width: '100vw',
-    position: 'absolute',
-    top: 0,
-    left: 0,
+    backgroundColor: backgroundColor,
+    color: textColor,
     margin: 0,
     padding: 0,
-    boxSizing: 'border-box',
-    backgroundColor: '#fafafa'
-  };
-
-  const titleStyle = {
-    margin: 0, 
-    fontSize: '36px', 
-    fontWeight: '400', 
-    color: '#333333'
+    boxSizing: 'border-box'
   };
 
   const btnStyle = {
@@ -36,18 +34,14 @@ const Home = () => {
     cursor: 'pointer',
     textDecoration: 'none',
     display: 'inline-block',
-    marginTop: '24px',
-    boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
+    marginTop: '24px'
   };
 
   return (
     <div style={containerStyle}>
-      <h1 style={titleStyle}>Home Page</h1>
-      <Link to="/" style={btnStyle}>
-        Go Back
-      </Link>
+      <h1>Home Page</h1>
+      <Link to="/" style={btnStyle}>Go Back</Link>
     </div>
   );
 }
-
 export default Home;
